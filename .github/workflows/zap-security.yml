@@ -19,9 +19,6 @@ jobs:
           cd ..
           # Esperar a que la app esté lista antes de escanear
           sleep 30
-          # El contenedor de ZAP escribe como un usuario interno distinto al del runner
-          mkdir -p reports
-          chmod -R a+rwx reports
 
       - name: ZAP Scan (Automation Framework)
         uses: zaproxy/action-af@v0.3.0 # Acción oficial para AF
@@ -43,6 +40,7 @@ jobs:
           retention-days: 7
 
      - name: Upload SARIF file
+       if: always()
        uses: github/codeql-action/upload-sarif@v3
        with:
           sarif_file: reports/zap-report.sarif.json
