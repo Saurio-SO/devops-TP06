@@ -37,7 +37,9 @@ jobs:
       reportFile: zap-report
       reportTitle: "Notes App - Security Scan Report"
 
-- name: Upload SARIF file
-  uses: github/codeql-action/upload-sarif@v3
-  with:
-    sarif_file: reports/zap-report.sarif.json
+  - type: report
+    parameters:
+      template: sarif-json
+      reportDir: /zap/wrk/reports
+      reportFile: zap-report.sarif.json
+      reportTitle: "Notes App - SARIF Report"

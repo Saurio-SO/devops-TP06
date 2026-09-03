@@ -41,3 +41,8 @@ jobs:
           name: zap-security-report
           path: reports/ # Carpeta donde el job 'report' guardó el HTML
           retention-days: 7
+
+     - name: Upload SARIF file
+       uses: github/codeql-action/upload-sarif@v3
+       with:
+          sarif_file: reports/zap-report.sarif.json
