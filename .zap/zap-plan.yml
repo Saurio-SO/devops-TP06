@@ -20,6 +20,16 @@ jobs:
       context: notes-app-context
       maxDuration: 2
 
+
+  - type: passiveScan-wait # Espera que termine el análisis pasivo
+
+  - type: activeScan # Ataques activos (incluye inyecciones y fuzzing)
+    parameters:
+      context: notes-app-context
+      policy: Default Policy
+      maxScanDurationInMins: 5
+
+
   - type: passiveScan-wait # Espera que termine el análisis pasivo
   - type: report # Generación de reportes automáticos
     parameters:
